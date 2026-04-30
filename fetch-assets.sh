@@ -13,6 +13,8 @@ PG_COMMON_VERSION="290.pgdg26.04+1"
 NGINX_VERSION="1.28.3-2ubuntu1"
 SSL_CERT_VERSION="1.1.3ubuntu2"
 SYSSTAT_VERSION="12.7.7-0ubuntu2"
+LIBJSON_PERL_VERSION="4.10000-1"
+LIBURING2_VERSION="2.14-1"
 MM_VERSION="11.6.1"
 
 PGDG="https://apt.postgresql.org/pub/repos/apt/pool/main/p"
@@ -36,6 +38,10 @@ curl -fL "${UBU}/s/ssl-cert/ssl-cert_${SSL_CERT_VERSION}_all.deb" \
     -o "$DIR/postgres/ssl-cert.deb"
 curl -fL "${UBU}/s/sysstat/sysstat_${SYSSTAT_VERSION}_amd64.deb" \
     -o "$DIR/postgres/sysstat.deb"
+curl -fL "${UBU}/libj/libjson-perl/libjson-perl_${LIBJSON_PERL_VERSION}_all.deb" \
+    -o "$DIR/postgres/libjson-perl.deb"
+curl -fL "${UBU}/libu/liburing/liburing2_${LIBURING2_VERSION}_amd64.deb" \
+    -o "$DIR/postgres/liburing2.deb"
 
 # NGINX from Ubuntu archive
 curl -fL "${UBU}/n/nginx/nginx_${NGINX_VERSION}_amd64.deb" \

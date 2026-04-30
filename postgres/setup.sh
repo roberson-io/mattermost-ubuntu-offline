@@ -9,6 +9,8 @@ MM_DB_PASSWORD="mmuser-password"   # Change before running
 # Install PostgreSQL 18 from local .debs (dpkg orders them automatically)
 sudo dpkg -i \
     "$ASSETS/libpq5.deb" \
+    "$ASSETS/libjson-perl.deb" \
+    "$ASSETS/liburing2.deb" \
     "$ASSETS/ssl-cert.deb" \
     "$ASSETS/sysstat.deb" \
     "$ASSETS/postgresql-client-common.deb" \

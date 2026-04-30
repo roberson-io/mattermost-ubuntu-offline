@@ -13,12 +13,14 @@ foreach ($sub in 'postgres','nginx','mattermost') {
 }
 
 # Versions (bump as needed)
-$PgVersion        = '18.3-1.pgdg26.04+2'
-$PgCommonVersion  = '290.pgdg26.04+1'
-$NginxVersion     = '1.28.3-2ubuntu1'
-$SslCertVersion   = '1.1.3ubuntu2'
-$SysstatVersion   = '12.7.7-0ubuntu2'
-$MmVersion        = '11.6.1'
+$PgVersion           = '18.3-1.pgdg26.04+2'
+$PgCommonVersion     = '290.pgdg26.04+1'
+$NginxVersion        = '1.28.3-2ubuntu1'
+$SslCertVersion      = '1.1.3ubuntu2'
+$SysstatVersion      = '12.7.7-0ubuntu2'
+$LibjsonPerlVersion  = '4.10000-1'
+$Liburing2Version    = '2.14-1'
+$MmVersion           = '11.6.1'
 
 $Pgdg = 'https://apt.postgresql.org/pub/repos/apt/pool/main/p'
 $Ubu  = 'http://archive.ubuntu.com/ubuntu/pool/main'
@@ -47,6 +49,10 @@ Get-Asset "$Ubu/s/ssl-cert/ssl-cert_${SslCertVersion}_all.deb" `
     (Join-Path $Dir 'postgres\ssl-cert.deb')
 Get-Asset "$Ubu/s/sysstat/sysstat_${SysstatVersion}_amd64.deb" `
     (Join-Path $Dir 'postgres\sysstat.deb')
+Get-Asset "$Ubu/libj/libjson-perl/libjson-perl_${LibjsonPerlVersion}_all.deb" `
+    (Join-Path $Dir 'postgres\libjson-perl.deb')
+Get-Asset "$Ubu/libu/liburing/liburing2_${Liburing2Version}_amd64.deb" `
+    (Join-Path $Dir 'postgres\liburing2.deb')
 
 # NGINX from Ubuntu archive
 Get-Asset "$Ubu/n/nginx/nginx_${NginxVersion}_amd64.deb" `
